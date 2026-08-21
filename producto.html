@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Detalle de producto tecnológico en CENTINEL Shop.">
+  <title>Producto | CENTINEL Shop</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__content">
+      <a class="brand" href="index.html" aria-label="CENTINEL Shop, página principal">CENTINEL <span>Shop</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="main-nav__link" href="index.html">Inicio</a>
+        <a class="main-nav__link" href="catalogo.html">Catálogo</a>
+        <a class="main-nav__link" href="catalogo.html?oferta=true">Ofertas</a>
+        <a class="main-nav__link" href="nosotros.html">Nosotros</a>
+        <a class="main-nav__link" href="contacto.html">Contacto</a>
+        <a class="main-nav__link" href="carrito.html">Carrito</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <div id="product-detail" aria-live="polite"></div>
+    <section id="related-products-section" class="related-section" aria-labelledby="related-title" hidden>
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Más de esta categoría</p>
+          <h2 id="related-title">También te puede interesar</h2>
+        </div>
+      </div>
+      <div id="related-products" class="product-grid"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CENTINEL Shop. Precios en colones costarricenses (₡).</p>
+      <p>Proyecto universitario.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/producto.js"></script>
+</body>
+</html>

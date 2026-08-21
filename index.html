@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="CENTINEL Shop, tienda digital de productos tecnológicos para Costa Rica.">
+  <title>CENTINEL Shop | Tecnología para Costa Rica</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__content">
+      <a class="brand" href="index.html" aria-label="CENTINEL Shop, página principal">CENTINEL <span>Shop</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="main-nav__link main-nav__link--active" href="index.html">Inicio</a>
+        <a class="main-nav__link" href="catalogo.html">Catálogo</a>
+        <a class="main-nav__link" href="catalogo.html?oferta=true">Ofertas</a>
+        <a class="main-nav__link" href="nosotros.html">Nosotros</a>
+        <a class="main-nav__link" href="contacto.html">Contacto</a>
+        <a class="main-nav__link" href="carrito.html">Carrito</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__content">
+        <div class="hero__copy">
+          <p class="eyebrow">Tecnología seleccionada para Costa Rica</p>
+          <h1 id="hero-title">Equipá tus ideas con tecnología que responde.</h1>
+          <p class="hero__text">Descubrí dispositivos, periféricos y accesorios elegidos para estudiar, crear, jugar y trabajar mejor.</p>
+          <a class="button" href="catalogo.html">Ver productos <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div class="hero__signal" aria-hidden="true">
+          <span class="hero__signal-label">CENTINEL / 2026</span>
+          <span class="hero__signal-mark">01</span>
+          <span class="hero__signal-line"></span>
+          <span class="hero__signal-caption">Tecnología sin ruido.<br>Solo lo que necesitás.</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="categories-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Explorá por tipo</p>
+          <h2 id="categories-title">Encontrá tu próxima herramienta.</h2>
+        </div>
+        <a class="text-link" href="catalogo.html">Ver todo <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div class="category-grid">
+        <a class="category-card category-card--wide" href="catalogo.html?categoria=Computadoras"><span>01</span><strong>Computadoras</strong><small>Potencia para crear</small></a>
+        <a class="category-card" href="catalogo.html?categoria=Periféricos"><span>02</span><strong>Periféricos</strong><small>Tu espacio, mejor</small></a>
+        <a class="category-card" href="catalogo.html?categoria=Audio"><span>03</span><strong>Audio</strong><small>Escuchá en detalle</small></a>
+        <a class="category-card" href="catalogo.html?categoria=Gaming"><span>04</span><strong>Gaming</strong><small>Jugá a tu manera</small></a>
+        <a class="category-card" href="catalogo.html?categoria=Accesorios"><span>05</span><strong>Accesorios</strong><small>Pequeños grandes cambios</small></a>
+      </div>
+    </section>
+
+    <section class="section section--tinted" aria-labelledby="featured-title">
+      <div class="container">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Selección CENTINEL</p>
+            <h2 id="featured-title">Productos destacados.</h2>
+          </div>
+          <a class="text-link" href="catalogo.html">Catálogo completo <span aria-hidden="true">&rarr;</span></a>
+        </div>
+        <div id="featured-products" class="product-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section container" aria-labelledby="offers-title">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Oportunidades actuales</p>
+          <h2 id="offers-title">Tecnología con precio especial.</h2>
+        </div>
+        <a class="text-link" href="catalogo.html?oferta=true">Ver ofertas <span aria-hidden="true">&rarr;</span></a>
+      </div>
+      <div id="offer-products" class="product-grid product-grid--offers" aria-live="polite"></div>
+    </section>
+
+    <section class="benefits" aria-labelledby="benefits-title">
+      <div class="container">
+        <p class="eyebrow">Comprá con confianza</p>
+        <h2 id="benefits-title">Pensado para que todo sea simple.</h2>
+        <div class="benefits-grid">
+          <article class="benefit"><span class="benefit__number">01</span><h3>Compra segura</h3><p>Tu experiencia de compra está respaldada de principio a fin.</p></article>
+          <article class="benefit"><span class="benefit__number">02</span><h3>Envíos en Costa Rica</h3><p>Recibí tus productos donde los necesitás dentro del país.</p></article>
+          <article class="benefit"><span class="benefit__number">03</span><h3>Soporte al cliente</h3><p>Estamos disponibles para orientarte antes y después de comprar.</p></article>
+          <article class="benefit"><span class="benefit__number">04</span><h3>Garantía en productos</h3><p>Elegí con tranquilidad gracias a nuestra cobertura de garantía.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div><a class="brand" href="index.html">CENTINEL <span>Shop</span></a><p class="footer-note">Proyecto universitario de tienda digital tecnológica.</p></div>
+      <div><h2 class="footer-title">Enlaces rápidos</h2><a href="index.html">Inicio</a><a href="catalogo.html">Catálogo</a><a href="catalogo.html?oferta=true">Ofertas</a></div>
+      <div><h2 class="footer-title">Contacto</h2><p>San José, Costa Rica</p><a href="mailto:hola@centinel.shop">hola@centinel.shop</a><p>+506 2222-2026</p></div>
+    </div>
+    <div class="container footer-bottom"><p>&copy; 2026 CENTINEL Shop. Precios en colones costarricenses (₡).</p><p>Uso académico, 2026.</p></div>
+  </footer>
+
+  <script type="module" src="assets/js/index.js"></script>
+</body>
+</html>
