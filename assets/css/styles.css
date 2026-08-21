@@ -161,3 +161,143 @@ h1 { max-width: 700px; margin-bottom: 1.25rem; font-size: clamp(2.5rem, 7vw, 5.5
   .category-grid, .benefits-grid, .footer-grid { grid-template-columns: 1fr; }
   .category-card--wide { grid-column: auto; }
 }
+
+/* ============================================================
+   Añadido para el flujo de compra: carrito, checkout, entrega,
+   confirmación, contacto y nosotros. Reutiliza los tokens, el
+   header/footer y los componentes ya definidos arriba (button,
+   eyebrow, empty-state, cart-notification, product-card, etc.)
+   ============================================================ */
+
+/* Layout de dos columnas: contenido principal + panel lateral.
+   Se usa en carrito.html, checkout.html y contacto.html. */
+.purchase-layout, .contact-layout {
+  display: grid;
+  align-items: start;
+  gap: clamp(2rem, 5vw, 4rem);
+  margin-top: 2.5rem;
+}
+.purchase-layout { grid-template-columns: minmax(0, 1.6fr) minmax(16rem, 1fr); }
+.contact-layout { grid-template-columns: minmax(0, 1.4fr) minmax(14rem, 1fr); }
+
+/* Carrito: lista de productos */
+.cart-list { display: flex; flex-direction: column; gap: 1rem; }
+.cart-item {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr auto auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+}
+.cart-item__image { overflow: hidden; width: 5.5rem; height: 5.5rem; background: #dfe5df; }
+.cart-item__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.cart-item__info h2 { margin: 0 0 .25rem; font-size: 1.05rem; }
+.cart-item__info p { margin: 0; color: var(--muted); font-size: .85rem; }
+.cart-item__subtotal { font-size: 1rem; font-weight: 700; white-space: nowrap; }
+.cart-item__remove {
+  padding: .5rem .75rem;
+  color: var(--accent-dark);
+  background: none;
+  border: 1px solid var(--accent-dark);
+  cursor: pointer;
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.cart-item__remove:hover { color: #fff; background: var(--accent-dark); }
+.cart-item__stock-note { grid-column: 1 / -1; margin: 0; color: var(--accent-dark); font-size: .78rem; font-weight: 700; }
+.cart-summary-actions { display: flex; flex-direction: column; gap: .75rem; margin-top: 1.5rem; }
+.cart-summary-actions .button { width: 100%; justify-content: center; margin-top: 0; }
+
+/* Panel de resumen de pedido (carrito y checkout) */
+.order-summary { position: sticky; top: 1.5rem; padding: 1.5rem; background: var(--surface); border: 1px solid var(--line); }
+.order-summary h2 { margin-bottom: 1rem; font-size: 1.1rem; }
+.order-summary__items { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.25rem; padding-bottom: 1.25rem; border-bottom: 1px solid var(--line); }
+.order-summary__item { display: flex; justify-content: space-between; gap: 1rem; font-size: .85rem; }
+.order-summary__item small { display: block; margin-top: .15rem; color: var(--muted); }
+.order-summary__row { display: flex; justify-content: space-between; margin-top: .5rem; color: var(--muted); font-size: .9rem; }
+.order-summary__row--total { margin-top: 1rem; padding-top: 1rem; border-top: 1px solid var(--line); color: var(--ink); font-size: 1.2rem; font-weight: 700; }
+
+/* Bloque de logística / entrega (checkout) */
+.delivery-info { padding: 1.25rem; margin-top: 1.5rem; background: var(--tinted); border: 1px solid var(--line); }
+.delivery-info h2 { margin-bottom: .75rem; font-size: 1rem; }
+.delivery-info dl { display: grid; grid-template-columns: auto 1fr; gap: .4rem 1rem; margin: 0; font-size: .85rem; }
+.delivery-info dt { color: var(--muted); font-family: monospace; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+.delivery-info dd { margin: 0; }
+
+/* Formularios (checkout y contacto) */
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.5rem; }
+.form-field { display: flex; flex-direction: column; gap: .4rem; color: var(--muted); font-family: monospace; font-size: .7rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.form-field--full { grid-column: 1 / -1; }
+.form-field input, .form-field select, .form-field textarea {
+  width: 100%;
+  padding: .65rem .75rem;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+}
+.form-field input, .form-field select { min-height: 2.75rem; }
+.form-field textarea { min-height: 6.5rem; resize: vertical; }
+.form-field input:focus, .form-field select:focus, .form-field textarea:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.form-field--error input, .form-field--error select, .form-field--error textarea { border-color: var(--accent-dark); }
+.form-error-message { display: none; margin-top: -.15rem; color: var(--accent-dark); font-size: .78rem; font-weight: 400; letter-spacing: 0; text-transform: none; }
+.form-field--error .form-error-message { display: block; }
+.form-actions { margin-top: 2rem; }
+
+/* Métodos de pago simulados */
+.payment-methods { display: grid; grid-template-columns: repeat(2, 1fr); gap: .75rem; margin-top: 1.5rem; }
+.payment-method { display: flex; align-items: center; gap: .65rem; padding: 1rem; color: var(--ink); background: var(--surface); border: 1px solid var(--line); cursor: pointer; font-size: .9rem; }
+.payment-method input { accent-color: var(--accent); }
+.payment-method:has(input:checked) { background: var(--tinted); border-color: var(--accent); }
+.payment-details { padding: 1.25rem; margin-top: 1rem; background: var(--surface); border: 1px dashed var(--line); }
+.payment-details[hidden] { display: none; }
+.payment-note { margin: .75rem 0 0; color: var(--muted); font-size: .78rem; }
+
+/* Confirmación de pedido */
+.confirmation { max-width: 46rem; margin: 0 auto; padding: clamp(2rem, 5vw, 3rem); background: var(--surface); border: 1px solid var(--line); text-align: center; }
+.confirmation__badge { display: inline-block; padding: .35rem .75rem; margin-bottom: 1rem; color: var(--ink); background: var(--lime); font-family: monospace; font-size: .75rem; font-weight: 700; text-transform: uppercase; }
+.confirmation__order-number { margin: .25rem 0 1.5rem; color: var(--accent-dark); font-family: monospace; font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 800; }
+.confirmation__details { display: grid; gap: 1rem; margin-top: 2rem; text-align: left; }
+.confirmation__block { padding: 1.25rem; background: var(--paper); border: 1px solid var(--line); }
+.confirmation__block h2 { margin-bottom: .6rem; color: var(--muted); font-size: .8rem; letter-spacing: .06em; text-transform: uppercase; }
+.confirmation__block ul { margin: 0; padding: 0; list-style: none; }
+.confirmation__block li { display: flex; justify-content: space-between; gap: 1rem; padding: .4rem 0; border-bottom: 1px solid var(--line); font-size: .88rem; }
+.confirmation__block li:last-child { border-bottom: 0; }
+.confirmation__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; margin-top: 2rem; }
+
+/* Contacto */
+.contact-info { padding: 1.5rem; background: var(--tinted); border: 1px solid var(--line); }
+.contact-info h2 { margin-bottom: 1rem; font-size: 1.05rem; }
+.contact-info p { margin: 0 0 1rem; font-size: .9rem; }
+.contact-info a { color: var(--ink); }
+.contact-info a:hover { color: var(--accent-dark); }
+
+/* Nosotros */
+.about-columns { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem, 5vw, 3rem); margin-top: 2rem; }
+.about-columns p { color: var(--muted); }
+.about-columns ul { margin: 1rem 0 0; padding-left: 1.1rem; color: var(--muted); }
+.about-columns li { margin-bottom: .4rem; }
+
+@media (max-width: 760px) {
+  .purchase-layout, .contact-layout, .about-columns, .form-grid { grid-template-columns: 1fr; }
+  .payment-methods { grid-template-columns: 1fr; }
+  .order-summary { position: static; }
+  .cart-item {
+    grid-template-columns: 4rem 1fr;
+    grid-template-areas: "img info" "qty qty" "sub remove";
+  }
+  .cart-item__image { grid-area: img; width: 4rem; height: 4rem; }
+  .cart-item__info { grid-area: info; }
+  .cart-item .quantity-control { grid-area: qty; }
+  .cart-item__subtotal { grid-area: sub; }
+  .cart-item__remove { grid-area: remove; justify-self: end; }
+}

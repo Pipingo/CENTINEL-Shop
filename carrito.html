@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carrito de compras de CENTINEL Shop.">
+  <title>Carrito | CENTINEL Shop</title>
+  <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__content">
+      <a class="brand" href="index.html" aria-label="CENTINEL Shop, página principal">CENTINEL <span>Shop</span></a>
+      <nav class="main-nav" aria-label="Navegación principal">
+        <a class="main-nav__link" href="index.html">Inicio</a>
+        <a class="main-nav__link" href="catalogo.html">Catálogo</a>
+        <a class="main-nav__link" href="catalogo.html?oferta=true">Ofertas</a>
+        <a class="main-nav__link" href="nosotros.html">Nosotros</a>
+        <a class="main-nav__link" href="contacto.html">Contacto</a>
+        <a class="main-nav__link main-nav__link--active" href="carrito.html">Carrito</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-content">
+    <section aria-labelledby="cart-title">
+      <p class="eyebrow">CENTINEL Shop / Tu selección</p>
+      <h1 id="cart-title">Carrito de compras</h1>
+      <p class="section-intro">Revisá tus productos, ajustá cantidades y continuá con el pago cuando estés listo.</p>
+
+      <div id="cart-notification" class="cart-notification" role="status" aria-live="polite" hidden></div>
+
+      <div id="cart-content" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-bottom">
+      <p>&copy; 2026 CENTINEL Shop. Precios en colones costarricenses (₡).</p>
+      <p>Proyecto universitario.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/carrito.js"></script>
+</body>
+</html>
