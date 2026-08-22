@@ -2,7 +2,7 @@
 // No se conecta a ningún banco, tarjeta real, API de pago ni SINPE real.
 // Los métodos de pago son únicamente una simulación con fines académicos.
 import { formatPrice } from "./data/products.js";
-import { readCart, clearCart, getSubtotal, getShipping, getTotal } from "./cartStore.js";
+import { readCart, clearCart, getSubtotal, getShipping, getTotal, getAvailableStock, reserveStock } from "./cartStore.js";
 import { SHIPPING_METHOD, SHIPPING_ESTIMATE } from "./shipping.js";
 
 const ORDER_SEQ_KEY = "centinel_order_seq";
@@ -295,6 +295,12 @@ const wireCheckoutForm = () => {
       return;
     }
 
+    const unavailableItem = cart.find((item) => item.cantidad > getAvailableStock(item));
+    if (unavailableItem) {
+      showNotification(`No hay suficiente stock de "${unavailableItem.nombre}".`, "warning");
+      return;
+    }
+
     const subtotal = getSubtotal(cart);
     const shipping = getShipping(cart);
     const total = getTotal(cart);
@@ -325,6 +331,12 @@ const wireCheckoutForm = () => {
       envio: shipping,
       total
     };
+
+    const stockError = reserveStock(cart);
+    if (stockError) {
+      showNotification(`No hay suficiente stock de "${stockError.nombre}".`, "warning");
+      return;
+    }
 
     localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(order));
     clearCart();

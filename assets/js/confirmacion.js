@@ -37,43 +37,39 @@ const renderOrder = (order) => {
     <div class="confirmation">
       <span class="confirmation__badge">Compra realizada correctamente</span>
       <p class="eyebrow">Número de pedido</p>
-      <p class="confirmation__order-number">${order.numero}</p>
-      <p>Gracias, ${order.cliente.nombre} ${order.cliente.apellidos}. Tu pedido fue confirmado el ${fecha}.</p>
+      <p id="confirmation-order-number" class="confirmation__order-number"></p>
+      <p>Gracias, <span id="customer-name"></span> <span id="customer-last-name"></span>. Tu pedido fue confirmado el <span id="confirmation-date"></span>.</p>
 
       <div class="confirmation__details">
         <div class="confirmation__block">
           <h2>Productos</h2>
-          <ul>
-            ${order.items.map((item) => `
-              <li><span>${item.nombre} <small>(x${item.cantidad})</small></span><span>${formatPrice(item.subtotal)}</span></li>
-            `).join("")}
-          </ul>
+          <ul id="confirmation-items"></ul>
         </div>
 
         <div class="confirmation__block">
           <h2>Totales</h2>
           <ul>
-            <li><span>Subtotal</span><span>${formatPrice(order.subtotal)}</span></li>
-            <li><span>Envío</span><span>${formatPrice(order.envio)}</span></li>
-            <li><span><strong>Total</strong></span><span><strong>${formatPrice(order.total)}</strong></span></li>
+            <li><span>Subtotal</span><span id="confirmation-subtotal"></span></li>
+            <li><span>Envío</span><span id="confirmation-shipping"></span></li>
+            <li><span><strong>Total</strong></span><span><strong id="confirmation-total"></strong></span></li>
           </ul>
         </div>
 
         <div class="confirmation__block">
           <h2>Pago y entrega</h2>
           <ul>
-            <li><span>Método de pago</span><span>${order.metodoPago}</span></li>
-            <li><span>Método de entrega</span><span>${order.entrega.metodo}</span></li>
-            <li><span>Tiempo estimado</span><span>${order.entrega.estimado}</span></li>
+            <li><span>Método de pago</span><span id="confirmation-payment"></span></li>
+            <li><span>Método de entrega</span><span id="confirmation-delivery"></span></li>
+            <li><span>Tiempo estimado</span><span id="confirmation-estimate"></span></li>
           </ul>
         </div>
 
         <div class="confirmation__block">
           <h2>Dirección de entrega</h2>
           <ul>
-            <li><span>Contacto</span><span>${order.cliente.telefono} · ${order.cliente.email}</span></li>
-            <li><span>Ubicación</span><span>${order.cliente.canton}, ${order.cliente.provincia}</span></li>
-            <li><span>Dirección</span><span>${order.cliente.direccion}</span></li>
+            <li><span>Contacto</span><span id="confirmation-contact"></span></li>
+            <li><span>Ubicación</span><span id="confirmation-location"></span></li>
+            <li><span>Dirección</span><span id="confirmation-address"></span></li>
           </ul>
         </div>
       </div>
@@ -81,9 +77,43 @@ const renderOrder = (order) => {
       <div class="confirmation__actions">
         <a class="button" href="catalogo.html">Seguir comprando <span aria-hidden="true">&rarr;</span></a>
         <a class="button button--secondary" href="index.html">Volver al inicio</a>
+        <button id="download-receipt" class="button button--secondary" type="button">Guardar comprobante PDF</button>
       </div>
     </div>
   `;
+
+  const setText = (id, value) => {
+    document.querySelector(`#${id}`).textContent = String(value ?? "");
+  };
+
+  setText("confirmation-order-number", order.numero);
+  setText("customer-name", order.cliente.nombre);
+  setText("customer-last-name", order.cliente.apellidos);
+  setText("confirmation-date", fecha);
+  setText("confirmation-subtotal", formatPrice(order.subtotal));
+  setText("confirmation-shipping", formatPrice(order.envio));
+  setText("confirmation-total", formatPrice(order.total));
+  setText("confirmation-payment", order.metodoPago);
+  setText("confirmation-delivery", order.entrega.metodo);
+  setText("confirmation-estimate", order.entrega.estimado);
+  setText("confirmation-contact", `${order.cliente.telefono} · ${order.cliente.email}`);
+  setText("confirmation-location", `${order.cliente.canton}, ${order.cliente.provincia}`);
+  setText("confirmation-address", order.cliente.direccion);
+
+  const itemsList = document.querySelector("#confirmation-items");
+  order.items.forEach((item) => {
+    const listItem = document.createElement("li");
+    const itemLabel = document.createElement("span");
+    const itemName = document.createTextNode(`${item.nombre} `);
+    const itemQuantity = document.createElement("small");
+    const itemSubtotal = document.createElement("span");
+
+    itemQuantity.textContent = `(x${item.cantidad})`;
+    itemSubtotal.textContent = formatPrice(item.subtotal);
+    itemLabel.append(itemName, itemQuantity);
+    listItem.append(itemLabel, itemSubtotal);
+    itemsList.appendChild(listItem);
+  });
 };
 
 const order = readLastOrder();
@@ -92,3 +122,5 @@ if (order && order.numero) {
 } else {
   renderNoOrder();
 }
+
+document.querySelector("#download-receipt")?.addEventListener("click", () => window.print());

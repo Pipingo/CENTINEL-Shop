@@ -1,4 +1,5 @@
 import { formatPrice, products } from "./data/products.js";
+import { getProductStock } from "./cartStore.js";
 
 const productList = document.querySelector("#product-list");
 const searchInput = document.querySelector("#product-search");
@@ -22,7 +23,8 @@ const normalize = (value) => value
   .replace(/[\u0300-\u036f]/g, "");
 
 const renderProduct = (product) => {
-  const available = product.stock > 0;
+  const stock = getProductStock(product);
+  const available = stock > 0;
   return `
     <article class="product-card${available ? "" : " product-card--sold-out"}">
       <div class="product-card__image">
@@ -35,7 +37,7 @@ const renderProduct = (product) => {
         <p>${product.descripcionCorta}</p>
         <strong class="product-card__price">${formatPrice(product.precio)}</strong>
         <p class="product-card__stock ${available ? "product-card__stock--available" : "product-card__stock--empty"}">
-          <span aria-hidden="true"></span>${available ? `Disponible · ${product.stock} unidades` : "Agotado"}
+          <span aria-hidden="true"></span>${available ? `Disponible · ${stock} unidades` : "Agotado"}
         </p>
         <a class="button button--secondary" href="producto.html?id=${product.id}">Ver producto <span aria-hidden="true">&rarr;</span></a>
       </div>

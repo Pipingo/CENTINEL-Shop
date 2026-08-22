@@ -1,4 +1,5 @@
 import { formatPrice, products } from "./data/products.js";
+import { getProductStock } from "./cartStore.js";
 
 const CART_KEY = "centinel_cart";
 const productDetail = document.querySelector("#product-detail");
@@ -27,13 +28,14 @@ const showNotification = (message, type = "success") => {
 };
 
 export const agregarAlCarrito = (producto, cantidad) => {
+  const availableStock = getProductStock(producto);
   const cart = readCart();
   const existingItem = cart.find((item) => String(item.id) === String(producto.id));
   const currentQuantity = existingItem ? existingItem.cantidad : 0;
   const totalQuantity = currentQuantity + cantidad;
 
-  if (totalQuantity > producto.stock) {
-    showNotification(`Solo hay ${producto.stock} unidades disponibles.`, "warning");
+  if (totalQuantity > availableStock) {
+    showNotification(`Solo hay ${availableStock} unidades disponibles.`, "warning");
     return false;
   }
 
@@ -43,7 +45,7 @@ export const agregarAlCarrito = (producto, cantidad) => {
     precio: producto.precio,
     imagen: producto.imagen,
     cantidad: totalQuantity,
-    stock: producto.stock
+    stock: availableStock
   };
 
   if (existingItem) {
@@ -85,7 +87,8 @@ const renderNotFound = () => {
 
 const renderProduct = () => {
   document.title = `${product.nombre} | CENTINEL Shop`;
-  const available = product.stock > 0;
+  const stock = getProductStock(product);
+  const available = stock > 0;
   productDetail.innerHTML = `
     <div id="cart-notification" class="cart-notification" role="status" aria-live="polite" hidden></div>
     <a class="back-link" href="catalogo.html">&larr; Volver al catálogo</a>
@@ -100,7 +103,7 @@ const renderProduct = () => {
         <h1>${product.nombre}</h1>
         <p class="product-detail__description">${product.descripcionCompleta}</p>
         <strong class="product-detail__price">${formatPrice(product.precio)}</strong>
-        <p class="product-detail__availability ${available ? "product-detail__availability--available" : "product-detail__availability--empty"}">${available ? `Disponible · ${product.stock} unidades en stock` : "Agotado"}</p>
+        <p class="product-detail__availability ${available ? "product-detail__availability--available" : "product-detail__availability--empty"}">${available ? `Disponible · ${stock} unidades en stock` : "Agotado"}</p>
         <div class="purchase-controls">
           <div class="quantity-control" aria-label="Seleccionar cantidad">
             <button id="decrease-quantity" type="button" aria-label="Disminuir cantidad">-</button>
@@ -120,11 +123,11 @@ const renderProduct = () => {
   let quantity = 1;
 
   const updateQuantity = (nextQuantity) => {
-    quantity = Math.max(1, Math.min(product.stock, nextQuantity));
+    quantity = Math.max(1, Math.min(stock, nextQuantity));
     quantityOutput.value = quantity;
     quantityOutput.textContent = quantity;
     decreaseQuantity.disabled = !available || quantity === 1;
-    increaseQuantity.disabled = !available || quantity === product.stock;
+    increaseQuantity.disabled = !available || quantity === stock;
   };
 
   decreaseQuantity.addEventListener("click", () => updateQuantity(quantity - 1));

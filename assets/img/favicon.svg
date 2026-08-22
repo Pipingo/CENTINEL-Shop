@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title>CENTINEL Shop</title>
+  <rect width="64" height="64" rx="12" fill="#14252b"/>
+  <path d="M16 16h32v8H24v16h24v8H16z" fill="#c8dc52"/>
+  <path d="M32 24h16v8H32z" fill="#e05a3f"/>
+</svg>
